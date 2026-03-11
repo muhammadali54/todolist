@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            syne: ['Syne', 'sans-serif'],
+            mono: ['DM Mono', 'monospace'],
+          },
+          keyframes: {
+            slideIn: {
+              '0%': { opacity: '0', transform: 'translateY(12px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+          animation: {
+            slideIn: 'slideIn 0.25s ease forwards',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-zinc-950 min-h-screen flex items-center justify-center px-4 py-10 font-mono">
+
+  <div class="w-full max-w-md">
+
+    <div class="mb-8">
+      <p class="text-xs tracking-widest text-zinc-600 uppercase mb-1 font-mono">your notes</p>
+      <h1 class="text-5xl font-black text-white leading-none tracking-tight title-font">
+        TODO<span class="text-red-500">.</span>
+      </h1>
+    </div>
+
+    <div class="flex gap-3 mb-8">
+      <input
+        id="todoInput"
+        type="text"
+        placeholder="Yangi zametka..."
+        class="flex-1 bg-zinc-900 border-2 border-zinc-800 rounded-xl px-4 py-3 text-white text-sm font-mono placeholder-zinc-600 outline-none focus:border-red-500 transition-colors duration-200"
+      />
+      <button
+        id="addBtn"
+        class="bg-red-500 hover:bg-red-400 active:scale-95 text-white rounded-xl w-12 h-12 text-2xl flex items-center justify-center transition-all duration-150 font-bold shrink-0"
+      >+</button>
+    </div>
+
+    <div id="todoList" class="flex flex-col gap-3"></div>
+
+    <div id="footer" class="mt-5 text-right text-xs text-zinc-700 font-mono tracking-widest hidden">
+      <span id="doneCount">0</span> / <span id="totalCount">0</span> done
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
